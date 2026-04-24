@@ -3,140 +3,212 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio |Kehasse  - Développeur & SysAdmin</title>
+    <title>Portfolio | Kehasse Ange Desirée</title>
+    
     <style>
-        /* --- VARIABLES ET COULEURS (Inspirées de tes blocs) --- */
+        /* --- VARIABLES ET RESET --- */
         :root {
-            --primary: #296de2;    /* Ton bleu */
-            --secondary: #e22988;  /* Ton rose */
-            --dark: #2d3436;
-            --white: #ffffff;
-            --bg: #f4f7f6;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
         }
 
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: var(--bg); color: var(--dark); scroll-behavior: smooth; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
 
         /* --- NAVIGATION --- */
-        nav { background: var(--white); padding: 20px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
-        nav a { margin: 0 15px; text-decoration: none; color: var(--dark); font-weight: bold; transition: 0.3s; }
-        nav a:hover { color: var(--secondary); }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            background: rgba(15, 23, 42, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+        }
 
-        /* --- HERO SECTION --- */
-        .hero { background: linear-gradient(135deg, var(--primary), #1a4a9e); color: var(--white); padding: 80px 20px; text-align: center; }
-        .hero h1 { font-size: 3em; margin: 0; }
-        .hero p { font-size: 1.2em; opacity: 0.9; }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
 
-        /* --- SECTION PROJETS --- */
-        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
-        h2 { text-align: center; color: var(--primary); margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px; }
-        
-        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
-        
-        .card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: 0.3s; display: flex; flex-direction: column; }
-        .card:hover { transform: translateY(-10px); }
-        
-        .card-img { height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center; color: #888; font-weight: bold; }
-        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
 
-        .card-body { padding: 20px; flex-grow: 1; }
-        .card-body h3 { margin-top: 0; color: var(--secondary); }
-        .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75em; font-weight: bold; margin-bottom: 10px; background: #eee; color: #555; }
-        .badge-expert { background: var(--secondary); color: white; }
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: 0.3s;
+        }
 
-        /* --- COMPETENCES --- */
-        .skills-section { background: var(--white); padding: 50px 20px; }
-        .skills-grid { display: flex; justify-content: space-around; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; gap: 20px; }
-        .skill-item { text-align: center; width: 200px; }
-        .skill-item h4 { border-bottom: 2px solid var(--primary); padding-bottom: 10px; }
+        nav a:hover {
+            color: var(--accent);
+        }
 
-        /* --- CONTACT --- */
-        .contact-form { max-width: 600px; margin: 40px auto; background: var(--white); padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-        .contact-form input, .contact-form textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
-        .btn-send { background: var(--primary); color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; cursor: pointer; font-size: 1em; font-weight: bold; }
-        .btn-send:hover { background: #1a4a9e; }
+        /* --- SECTION HERO --- */
+        .hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
 
-        footer { text-align: center; padding: 30px; background: var(--dark); color: white; font-size: 0.9em; }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        /* --- BOUTONS --- */
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTIONS --- */
+        .container {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto;
+        }
+
+        /* --- GRILLE DE COMPÉTENCES --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+        }
     </style>
 </head>
 <body>
 
-<nav>
-    <a href="#projets">MES PROJETS</a>
-    <a href="#competences">COMPÉTENCES</a>
-</nav>
+    <nav>
+        <div class="logo">KAD.dev</div>
+        <ul>
+            <li><a href="#">Accueil</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-<section class="hero">
-    <h1>Kehasse Ange Désirée Oulai</h1>
-    <p>Développeur Web Fullstack & Administrateur Systèmes (VM Ubuntu)</p>
-</section>
-
-<div class="container" id="projets">
-    <h2>Mes Réalisations</h2>
-    <div class="project-grid">
-
-        <div class="card">
-            <div class="card-img">
-                <img src="Capture d'écran 2026-01-21 203753.png" alt="Aperçu Koo2Fourchette">
-            </div>
-            <div class="card-body">
-                <span class="badge badge-expert">PROJET PHARE</span>
-                <h3>Infrastructure Koo_2_fourchette</h3>
-                <p>Migration complète d'un site dynamique. Mise en place d'une <strong>VM Ubuntu</strong> sous VirtualBox, configuration Apache et base de données MySQL.</p>
-                <p><strong>Atouts :</strong> Entièrement <strong>Responsive</strong>, gestion PHP (PDO), sécurité des sessions et routage NAT.</p>
-            </div>
+    <header class="hero">
+        <h1>Kehasse Ange Desirée</h1>
+        <p>Étudiante en <strong>BTS SIO SISR</strong> à l'EFREI. Spécialisée en Administration Réseaux et Cybersécurité, avec une solide expérience en Développement Full-Stack.</p>
+        <div class="cta-buttons">
+            <a href="#projets" class="btn btn-primary">Découvrir mes projets</a>
+            <a href="#" class="btn btn-secondary">Mon CV</a>
         </div>
+    </header>
 
-        <div class="card">
-            <div class="card-img">
-                <img src="Capture d'écran 2026-01-21 203943.png" alt="Projet École">
+    <section id="competences" class="container">
+        <h2 class="section-title">Domaines d'Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Architecture Réseaux</h3>
+                <p>Configuration de switchs, routeurs et gestion des services d'infrastructure (Active Directory, DHCP, DNS).</p>
             </div>
-            <div class="card-body">
-                <span class="badge">STATIQUE</span>
-                <h3>Site Web École</h3>
-                <p>Conception d'un site vitrine institutionnel. Ce projet a permis de valider la maîtrise de l'organisation sémantique du contenu et le déploiement sur serveur standard.</p>
-                <p><strong>Atouts :</strong> Structure HTML5/CSS3 rigoureuse, navigation fluide sur ordinateur.</p>
+            <div class="skill-card">
+                <h3>Cybersécurité & Support</h3>
+                <p>Supervision avec Zabbix et GLPI. Analyse de vulnérabilités et tests de pénétration (Pentesting).</p>
+            </div>
+            <div class="skill-card">
+                <h3>Développement Web</h3>
+                <p>Conception d'applications dynamiques avec PHP, MySQL, JavaScript et intégration moderne HTML/CSS.</p>
             </div>
         </div>
-
-        <div class="card">
-            <div class="card-img">
-                <img src="Capture d'écran 2026-01-21 204104.png" alt="TP Fil Rouge">
-            </div>
-            <div class="card-body">
-                <span class="badge">INTÉGRATION</span>
-                <h3>TP Fil Rouge</h3>
-                <p>Réalisation d'une interface web complexe à partir d'une maquette imposée. Travail intensif sur le positionnement CSS et le design graphique.</p>
-                <p><strong>Apprentissage :</strong> Maîtrise des fondamentaux du Web avant l'évolution vers le PHP dynamique.</p>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-<section class="skills-section" id="competences">
-    <h2>Mes Compétences</h2>
-    <div class="skills-grid">
-        <div class="skill-item">
-            <h4>Développement</h4>
-            <p>PHP / MySQL<br>HTML5 / CSS3<br>CRUD & Sessions</p>
-        </div>
-        <div class="skill-item">
-            <h4>Infrastructure</h4>
-            <p>VirtualBox (VM Ubuntu)<br>Réseau (NAT/IP/clientserver/windowsserver)<br>Apache Server<br>Vmware (debian)</p>
-        </div>
-        <div class="skill-item">
-            <h4>Méthodologie</h4>
-            <p>Git / GitHub<br>Gestion de projet<br>Documentation technique</p>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <p>&copy; 2026 - desireeoulai95@gmail.com | Profil Développeur & Administrateur Systèmes</p>
-</footer>
+    </section>
 
 </body>
 </html>
-
-
-
